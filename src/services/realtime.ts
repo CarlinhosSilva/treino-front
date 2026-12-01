@@ -11,7 +11,8 @@ interface ClientToServerEvents {}
 export type RealtimeSocket = Socket<ServerToClientEvents, ClientToServerEvents>
 
 export function connectRealtime(token: string): RealtimeSocket {
-  const socket = io('/', {
+  const baseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || '/'
+  const socket = io(baseUrl, {
     autoConnect: false,
     auth: { token },
   })
